@@ -16,7 +16,6 @@ env:
   PLUGIN_BRANCH: main
   PLUGIN_PACKAGE: amazon-braket-pennylane-plugin
   PENNYLANE_BRANCH: main
-  TORCH_VERSION: 2.9.1+cpu
   JAX_VERSION: 0.7.1
 
 

@@ -45,7 +45,7 @@ workflows = [
                 pip install jax==$JAX_VERSION jaxlib==$JAX_VERSION"""
                                    
         ),
-        "additional_env_vars": "TORCH_VERSION: 2.9.1+cpu\n  JAX_VERSION: 0.7.1",
+        "additional_env_vars": "JAX_VERSION: 0.7.1",
         "no_deprecation_error": True,
     },
 ]
