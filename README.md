@@ -31,7 +31,7 @@ All entries in the matrix are tested against PennyLane latest (GitHub main).
 * The Qiskit tests are run using local simulators. There are no tests that access the IBM Quantum backends. 
 
 
-## QML repo
+## Demos repo
 <table>
   <thead>
     <tr>
