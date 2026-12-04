@@ -18,7 +18,9 @@ env:
   PLUGIN_REPO: PennyLaneAI/pennylane-ionq
   PLUGIN_BRANCH: master
   PLUGIN_PACKAGE: pennylane_ionq
-  PENNYLANE_BRANCH: main
+  # These workflows target PennyLane Classic. Revisit the pin when the plugins move to pennylane2.
+  # PennyLane Classic 0.46.0.dev167 is the last nightly compatible with Qiskit master.
+  PENNYLANE_BRANCH: a543d514e4ae32c37bd96a5d36e3434562f60cd8
   IONQ_API_KEY: ${{ secrets.IONQ_API_KEY }}
 
 
@@ -44,7 +46,7 @@ jobs:
 
       - name: Install PennyLane and Plugin
         run: |
-          pip install --extra-index-url https://test.pypi.org/simple/ git+https://github.com/PennyLaneAI/pennylane.git \
+          pip install git+https://github.com/PennyLaneAI/pennylane.git@${{ env.PENNYLANE_BRANCH }} \
             git+https://github.com/${{ env.PLUGIN_REPO }}.git@${{ env.PLUGIN_BRANCH }}
 
       - uses: actions/checkout@v2

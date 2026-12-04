@@ -9,7 +9,7 @@ Finally, tests can be triggered manually via the 'Actions' tab.
 
 ## Testing matrix
 
-All entries in the matrix are tested against PennyLane latest (GitHub main).
+For Qiskit, IonQ, and Braket, the latest PennyLane column uses PennyLane Classic `0.46.0.dev167`.
 
 
 |                                                                             | PyPI version                                                                                              | Stable plugin/stable PennyLane                                                                                                                                                                                                                                         | Stable plugin/latest PennyLane                                                                                                                                                                                                                                         | Latest plugin/ stable PennyLane                                                                                                                                                                                                                                        | Latest plugin/latest PennyLane                                                                                                                                                                                                                                         |
