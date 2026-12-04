@@ -1,8 +1,4 @@
 # Workflow template for testing plugins against PennyLane latest
-{%- set pennylane_source = "git+https://github.com/PennyLaneAI/pennylane.git" %}
-{%- if pennylane_classic %}
-{%- set pennylane_source = pennylane_source ~ "@${{ env.PENNYLANE_BRANCH }}" %}
-{%- endif %}
 
 name: {{ plugin }}-{% if latest %}latest{% else %}stable{% endif %}-latest
 on:
@@ -22,13 +18,7 @@ env:
   PLUGIN_REPO: {{ gh_user }}/{{ plugin_repo }}
   PLUGIN_BRANCH: {% if branch %}{{ branch }}{% else %}master{% endif %}
   PLUGIN_PACKAGE: {{ plugin_package }}
-{%- if pennylane_classic %}
-  # These workflows target PennyLane Classic. Revisit the pin when the plugins move to pennylane2.
-  # PennyLane Classic 0.46.0.dev167 is the last nightly compatible with Qiskit master.
-  PENNYLANE_BRANCH: a543d514e4ae32c37bd96a5d36e3434562f60cd8
-{%- else %}
   PENNYLANE_BRANCH: main
-{%- endif %}
 {%- if token is defined %}
   {{ token }}: {% raw %}${{ secrets.{% endraw %}{{ token }}{% raw %} }}{% endraw %}
 {%- endif %}
@@ -73,8 +63,10 @@ jobs:
 
       - name: Install PennyLane and Plugin
         run: |
-          pip install {{ pennylane_source }} \
-            {% raw %}git+https://github.com/${{ env.PLUGIN_REPO }}.git@${{ env.PLUGIN_BRANCH }}{% endraw %}
+          {% raw -%}
+          pip install git+https://github.com/PennyLaneAI/pennylane.git \
+            git+https://github.com/${{ env.PLUGIN_REPO }}.git@${{ env.PLUGIN_BRANCH }}
+          {%- endraw %}
 
       - uses: actions/checkout@v2
         with:
@@ -86,8 +78,10 @@ jobs:
 
       - name: Install PennyLane and Plugin
         run: |
-          pip install {{ pennylane_source }} \
-          {% raw %}${{ env.PLUGIN_PACKAGE }} --upgrade{% endraw %}
+          {% raw -%}
+          pip install git+https://github.com/PennyLaneAI/pennylane.git \
+          ${{ env.PLUGIN_PACKAGE }} --upgrade
+          {%- endraw %}
 
       - name: Get plugin version
         id: plugin-version

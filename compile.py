@@ -8,7 +8,6 @@ workflows = [
         "plugin": "qiskit",
         "gh_user": "PennyLaneAI",
         "which": ["latest", "stable"],
-        "pennylane_classic": True,
         "requirements": ["qiskit", "pyscf"],
         "device_tests": [
             "--device=qiskit.basicsim --tb=short --skip-ops --shots=20000 --device-kwargs backend=basic_simulator",
@@ -22,7 +21,6 @@ workflows = [
         "plugin": "ionq",
         "gh_user": "PennyLaneAI",
         "which": ["stable", "latest"],
-        "pennylane_classic": True,
         "requirements": [],
         "device_tests": ["--device=ionq.simulator --tb=short --skip-ops --shots=10000"],
         "token": "IONQ_API_KEY",

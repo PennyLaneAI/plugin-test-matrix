@@ -18,9 +18,7 @@ env:
   PLUGIN_REPO: PennyLaneAI/pennylane-qiskit
   PLUGIN_BRANCH: master
   PLUGIN_PACKAGE: pennylane_qiskit
-  # These workflows target PennyLane Classic. Revisit the pin when the plugins move to pennylane2.
-  # PennyLane Classic 0.46.0.dev167 is the last nightly compatible with Qiskit master.
-  PENNYLANE_BRANCH: a543d514e4ae32c37bd96a5d36e3434562f60cd8
+  PENNYLANE_BRANCH: main
   IBMQX_TOKEN: ${{ secrets.IBMQX_TOKEN }}
 
 
@@ -48,7 +46,7 @@ jobs:
 
       - name: Install PennyLane and Plugin
         run: |
-          pip install git+https://github.com/PennyLaneAI/pennylane.git@${{ env.PENNYLANE_BRANCH }} \
+          pip install git+https://github.com/PennyLaneAI/pennylane.git \
           ${{ env.PLUGIN_PACKAGE }} --upgrade
 
       - name: Get plugin version
