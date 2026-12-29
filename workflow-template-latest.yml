@@ -102,7 +102,7 @@ jobs:
       - name: Run PennyLane device integration tests
         run: |
           {%- for test in device_tests %}
-          pl-device-test {{ test }}
+          pl2-device-test {{ test }}
           {%- endfor %}
 
       - name: Run plugin tests
